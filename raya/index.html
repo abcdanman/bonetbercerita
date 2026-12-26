@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapur Mak Contoh | Tempah biskut raya</title>
+<meta name="description" content="Pilih biskut, bayar dan muat naik resit. Kami sahkan tempahan anda.">
+<meta property="og:title" content="Dapur Mak Contoh: tempah biskut raya"><meta property="og:description" content="Pilih biskut, bayar dan muat naik resit. Kami sahkan tempahan anda."><meta property="og:image" content="https://abcdanman.github.io/bonetbercerita/raya/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c9152f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sirap:#fbdfe5;--krim:#fff8f6;--ink:#3a0d1a;--mute:#7c4a57;--lid:#c9152f;--pandan:#17694a;--pandan2:#0f5239;--nanas:#f5b335;--line:#efc3cd;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sirap);color:var(--ink);font:500 16px/1.5 Figtree,system-ui,sans-serif;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{font-family:Gabarito,Figtree,system-ui,sans-serif;margin:0;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pandan);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:18px}
+.nota{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:18px 0}
+header.top b{font:800 20px/1.2 Gabarito,sans-serif}
+header.top span{color:var(--mute);font-size:14.5px}
+.hero{padding-block:22px 26px;display:grid;gap:20px}
+h1{font-weight:800;font-size:clamp(40px,11.5vw,76px);line-height:1.14;letter-spacing:-.005em}
+.hero p{margin:14px 0 0;text-wrap:pretty;font-size:17.5px;color:var(--mute)}
+.rak{position:relative;display:flex;justify-content:center;gap:2%;padding:0 3% 0}
+.rak svg{width:24%;max-width:170px;height:auto;display:block}
+.rak::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:14px;border-radius:7px;background:var(--lid)}
+.fakta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 0;padding:0;list-style:none;font-size:15px}
+.fakta b{font-weight:700}
+main{background:var(--krim);border-radius:28px 28px 0 0;padding-block:22px 40px}
+.tapis{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 16px;margin-inline:-18px;scrollbar-width:none}
+.tapis::-webkit-scrollbar{display:none}
+.tapis button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font-weight:600;min-height:44px}
+.tapis button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.kad{display:flex;flex-direction:column;min-width:0}
+.pic{background:var(--sirap);border-radius:20px;padding:14px 14px 0;display:grid;place-items:end center;aspect-ratio:1/1.06;overflow:hidden;position:relative}
+.pic svg{width:min(88%,200px);height:auto;display:block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kad.ada .pic{background:#fbd08a}
+.kad h3{font-weight:800;font-size:18.5px;line-height:1.15;margin-top:11px}
+.kad .isi{font-size:14.5px;color:var(--mute);margin:3px 0 0}
+.kad details{font-size:14px;color:var(--mute);margin-top:4px}
+.kad summary{cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.beli{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.harga{font:800 21px/1 Gabarito,sans-serif}
+.tambah{border:0;background:var(--pandan);color:#fff;border-radius:99px;font-weight:700;padding:0 18px;min-height:44px}
+.tambah:hover{background:var(--pandan2)}
+.kira{display:flex;align-items:center;background:var(--pandan);color:#fff;border-radius:99px}
+.kira button{width:36px;height:44px;border:0;background:none;color:#fff;font-size:22px;line-height:1;border-radius:99px}
+.kira span{min-width:18px;text-align:center;font-weight:700}
+.habis .pic svg{filter:grayscale(.9);opacity:.5}
+.habis .cap{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;border-radius:99px;font-size:13.5px;font-weight:700;padding:4px 12px}
+.cara{padding-top:44px}
+.cara h2{font-size:27px;font-weight:800}
+.cara ol{margin:14px 0 0;padding-left:1.2em;display:grid;gap:8px;max-width:58ch}
+.cara li::marker{font-weight:800;color:var(--lid)}
+.tawar{margin-top:44px;background:var(--sirap);border-radius:24px;padding:26px 24px}
+.tawar h2{font-size:27px;font-weight:800}.tawar p{margin:10px 0 18px;max-width:58ch}
+a.wa{display:flex;align-items:center;justify-content:center;text-decoration:none;max-width:380px}
+.bar{position:fixed;inset:auto 0 0;z-index:5;padding:10px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.bar button{pointer-events:auto;width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--lid);color:#fff;border:0;border-radius:22px;padding:10px 18px 10px 14px;min-height:66px;box-shadow:0 10px 26px rgba(90,10,30,.32);text-align:left}
+.bar button[hidden]{display:none}
+.talam{display:flex;align-items:center;height:44px;flex:none}
+.talam svg{width:27px;height:auto;margin-right:-7px;animation:masuk .32s cubic-bezier(.3,1.7,.5,1)}
+.talam svg:last-child{margin-right:0}
+@keyframes masuk{from{transform:translateY(-26px)}}
+.bar .t{flex:1;min-width:0;line-height:1.25}
+.bar .t small{display:block;font-size:14px;opacity:.92}
+.bar .t b{font:800 21px/1.1 Gabarito,sans-serif}
+.bar i{font-style:normal;font-weight:700}
+dialog{border:0;padding:0;background:var(--krim);color:var(--ink);width:min(100%,560px);max-width:none;max-height:94dvh;margin:auto auto 0;border-radius:26px 26px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(58,13,26,.55)}
+.dh{position:sticky;top:0;background:var(--krim);display:flex;justify-content:space-between;align-items:center;padding:16px 20px 10px;z-index:2}
+.dh h2{font-size:25px;font-weight:800}
+.dh button{border:0;background:var(--sirap);width:44px;height:44px;border-radius:99px;font-size:22px;line-height:1}
+.db{padding:0 20px 24px}
+.baris{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.baris b{display:block;line-height:1.25}
+.baris small{color:var(--mute);font-size:14px}
+.baris .kira{background:var(--ink)}
+.baris .kira button{width:38px}
+.baris>.num{min-width:62px;text-align:right;font-weight:800}
+fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
+legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:11px 14px;margin-bottom:8px;cursor:pointer;min-height:52px}
+.opt:has(:checked){border-color:var(--pandan);box-shadow:inset 0 0 0 1px var(--pandan)}
+.opt input{accent-color:var(--pandan);width:20px;height:20px;margin:0;flex:none}
+.opt span{flex:1}
+.opt small{color:var(--mute);display:block;font-size:14px}
+.f{margin-top:16px}
+.f input,.f textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;min-height:50px;font-size:16px}
+.f textarea{min-height:84px;resize:vertical}
+.f .err{color:#a50f26;font-size:14.5px;font-weight:600;margin:6px 0 0}
+[aria-invalid=true]{border-color:#a50f26!important}
+.jum{margin:22px 0 14px;display:grid;gap:5px}
+.jum div{display:flex;justify-content:space-between}
+.jum .besar{font:800 25px/1.2 Gabarito,sans-serif;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.jum .jimat{color:var(--pandan);font-weight:700}
+.wa{display:block;width:100%;border:0;background:var(--pandan);color:#fff;border-radius:18px;min-height:58px;font-weight:700;font-size:18px}
+.wa:hover{background:var(--pandan2)}
+.salin{display:block;width:100%;margin-top:10px;border:0;background:none;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.kecil{font-size:14.5px;color:var(--mute);margin:12px 0 0}
+#alah{margin:0 0 18px;max-width:60ch}
+.jalur{display:grid;gap:8px;margin-top:18px}
+.jalur:empty{display:none}
+.jalur button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;background:#fff;padding:10px 16px;min-height:56px}
+.jalur span{flex:1;line-height:1.3}.jalur small{display:block;color:var(--mute);font-size:14px}.jalur i{font-style:normal;font-weight:700;color:var(--pandan)}
+.akaun{background:var(--sirap);border-radius:18px;padding:16px 18px}
+.akaun p{margin:0}.akaun .no{font:800 25px/1.25 Gabarito,sans-serif;margin:2px 0;overflow-wrap:anywhere}
+.akaun img{display:block;width:min(100%,240px);margin:14px auto 2px;border-radius:12px}
+.kecilbtn{border:0;background:#fff;border-radius:99px;min-height:44px;padding:0 18px;font-weight:700;margin-top:10px}
+.amaun{font:800 44px/1.1 Gabarito,sans-serif;margin:2px 0 16px}
+.langkah{font-weight:700;margin:22px 0 8px}
+.fail{display:block;border:2px dashed #d999a8;border-radius:18px;background:#fff;padding:16px;cursor:pointer;text-align:center;font-weight:600;overflow-wrap:anywhere}
+.fail small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.fail:focus-within{outline:3px solid var(--pandan);outline-offset:2px}
+.fail input{position:absolute;width:1px;height:1px;opacity:0}
+.st{border-radius:16px;padding:12px 16px;background:#fff;border:1.5px solid var(--line);margin:0 0 18px}
+.st b{display:block}.st.ok{background:#dcefe4;border-color:var(--pandan)}.st.no{border-color:#a50f26}
+.err2{color:#a50f26;font-weight:600;margin:12px 0 0}
+.wa:disabled{background:#8aa396;cursor:default}
+.jadual{overflow-x:auto;margin-inline:-20px;padding-inline:20px}
+.jadual table{border-collapse:collapse;font-size:14.5px;min-width:820px;background:#fff}
+.jadual th,.jadual td{border:1px solid #d9d2d4;padding:8px 10px;text-align:left;vertical-align:top;white-space:pre-line}
+.jadual th{background:#e6f1ea}.jadual td:first-child{white-space:nowrap}.jadual select{font:inherit;min-height:44px;border-radius:8px;border:1px solid #b9adb1;background:#fff}
+#dkedai{width:min(100%,960px)}
+@media(min-width:760px){
+ .hero{grid-template-columns:1.25fr 1fr;align-items:end;gap:36px;padding-block:44px 40px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
+ main{padding-block:32px 60px}
+ .kad .pic:hover svg{transform:translateY(-6px)}
+ dialog{margin:auto;border-radius:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="nota" id="nota" hidden>Kedai contoh. Nama dan harga adalah rekaan.</div>
+<div class="wrap">
+ <header class="top"><b id="nama"></b><span id="tempat"></span></header>
+ <section class="hero"><div><h1 id="tajuk"></h1><p id="ayat"></p><ul class="fakta" id="fakta"></ul><div class="jalur" id="jalur"></div></div><div class="rak" id="rak" aria-hidden="true"></div></section>
+</div>
+<main><div class="wrap">
+ <div class="tapis" id="tapis" role="group" aria-label="Tapis biskut"></div>
+ <p class="kecil" id="alah" hidden></p>
+ <div class="grid" id="grid"></div>
+ <section class="cara"><h2>Apa jadi lepas hantar tempahan?</h2><ol id="cara"></ol></section>
+ <section class="tawar" id="tawar" hidden><h2>Mahu laman seperti ini untuk kedai anda?</h2><p>Kami siapkan laman dengan biskut, harga dan gambar anda sendiri, dan jaganya sampai raya. RM149 untuk tiga kedai pertama, kemudian RM249.</p><a class="wa" href="https://ig.me/m/bonetbercerita" target="_blank" rel="noopener">Mesej kami di Instagram</a></section>
+</div></main>
+<div class="bar"><button id="buka" hidden><span class="talam" id="talam" aria-hidden="true"></span><span class="t" aria-live="polite"><small id="bt"></small><b class="num" id="bj"></b></span><i>Tempah</i></button></div>
+<dialog id="dlg" aria-labelledby="dt"><form id="borang" novalidate>
+ <div class="dh"><h2 id="dt">Tempahan anda</h2><button type="button" id="tutup" aria-label="Tutup">×</button></div>
+ <div class="db"><div id="senarai"></div>
+ <fieldset><legend>Cara penghantaran</legend><div id="hantar"></div></fieldset>
+ <div class="f"><label class="lab" for="fn">Nama</label><input id="fn" autocomplete="name" maxlength="60"><p class="err" id="en" hidden>Sila isi nama.</p></div>
+ <div class="f"><label class="lab" for="ft">Nombor telefon</label><input id="ft" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="012 345 6789"><p class="err" id="et" hidden>Sila isi nombor telefon bimbit yang betul.</p></div>
+ <div class="f" id="fa-w" hidden><label class="lab" for="fa">Alamat penuh</label><textarea id="fa" autocomplete="street-address" maxlength="300"></textarea><p class="err" id="ea" hidden>Sila isi alamat penuh dengan poskod.</p></div>
+ <div class="f"><label class="lab" for="fc">Nota (jika ada)</label><input id="fc" maxlength="200" placeholder="Contoh: ambil pada hari Sabtu"></div>
+ <div class="jum" id="jum"></div>
+ <button class="wa" type="submit" id="hantarb">Hantar tempahan</button><p class="err2" id="eh" role="alert" hidden></p><button class="salin" type="button" id="guna-wa" hidden>Hantar melalui WhatsApp</button>
+ <p class="kecil" id="privasi"></p></div>
+</form></dialog>
+<dialog id="dbayar" aria-labelledby="bt2"><div class="dh"><h2 id="bt2"></h2><button type="button" data-tutup aria-label="Tutup">×</button></div><div class="db" id="bisi"></div></dialog>
+<dialog id="dkedai" aria-labelledby="kt"><div class="dh"><h2 id="kt">Paparan pemilik kedai</h2><button type="button" data-tutup aria-label="Tutup">×</button></div><div class="db"><p class="kecil" style="margin:0 0 14px">Kedai sebenar menggunakan Google Sheet sendiri. Cuba tukar Bayaran kepada "Sudah bayar", kemudian lihat semula tempahan anda.</p><div class="jadual" id="jadual" tabindex="0" role="region" aria-label="Jadual tempahan"></div></div></dialog>
+<script>
+const KEDAI = {"og": "https://abcdanman.github.io/bonetbercerita/raya/og.jpg", "contoh": true, "nama": "Dapur Mak Contoh", "tempat": "Gombak, Selangor", "tajuk": "Biskut raya, siap dibalang.", "ayat": "Pilih biskut, bayar dan muat naik resit. Kami sahkan tempahan anda.", "api": "", "awalan": "MC-", "bayar": {"bank": "Bank Contoh", "nama": "Dapur Mak Contoh", "akaun": "0000 0000 0000", "qr": ""}, "whatsapp": "", "tutup": "2027-02-25", "siap": "1 hingga 7 Mac", "diskaun": {"setiap": 4, "tolak": 8}, "notaAlergi": "Resipi ini tidak menggunakan kacang, tetapi semua biskut dibuat di dapur yang sama. Jika alahan anda serius, sila tanya kami dahulu.", "hantar": [{"id": "ambil", "nama": "Ambil sendiri", "info": "Gombak", "harga": 0}, {"id": "sem", "nama": "Pos Semenanjung", "info": "2 hingga 4 hari", "harga": 12, "alamat": true}, {"id": "ss", "nama": "Pos Sabah dan Sarawak", "info": "5 hingga 8 hari", "harga": 20, "alamat": true}], "produk": [{"id": "gulung", "nama": "Tart nanas gulung", "isi": "50 biji", "harga": 32, "jenis": "gulung", "kump": "tart", "info": "Jem nanas masak sendiri", "alergi": "Susu, telur, gandum"}, {"id": "bunga", "nama": "Tart nanas bunga", "isi": "45 biji", "harga": 32, "jenis": "tart", "kump": "tart", "info": "Jem di atas, tepi rangup", "alergi": "Susu, telur, gandum"}, {"id": "semperit", "nama": "Semperit susu", "isi": "60 biji", "harga": 25, "jenis": "semperit", "kump": "biskut", "info": "Cair dalam mulut", "alergi": "Susu, gandum"}, {"id": "london", "nama": "Almond London", "isi": "40 biji", "harga": 35, "jenis": "london", "kump": "coklat", "kacang": true, "info": "Sebiji badam dalam setiap satu", "alergi": "Badam, susu, gandum"}, {"id": "makmur", "nama": "Kuih makmur", "isi": "45 biji", "harga": 28, "jenis": "makmur", "kump": "biskut", "kacang": true, "info": "Inti kacang tanah", "alergi": "Kacang tanah, susu, gandum"}, {"id": "chip", "nama": "Chocochip mini", "isi": "120 biji", "harga": 25, "jenis": "chip", "kump": "coklat", "info": "Kecil, rangup, kegemaran kanak-kanak", "alergi": "Susu, telur, gandum"}, {"id": "mazola", "nama": "Biskut mazola", "isi": "55 biji", "harga": 25, "jenis": "mazola", "kump": "biskut", "kacang": true, "info": "Garing, resipi lama", "alergi": "Kacang tanah, gandum"}, {"id": "popia", "nama": "Popia sambal udang", "isi": "300 g", "harga": 27, "jenis": "popia", "kump": "masin", "habis": true, "info": "Sedikit pedas", "alergi": "Udang, gandum"}], "kumpulan": [["semua", "Semua"], ["tart", "Tart"], ["biskut", "Biskut"], ["coklat", "Coklat"], ["masin", "Masin"], ["tanpakacang", "Tanpa kacang"]]};
+</script>
+<script>
+const $=i=>document.getElementById(i),rm=n=>'RM'+(Number.isInteger(n)?n:n.toFixed(2)),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// ---------- lukisan balang ----------
+const O='stroke="#3a0d1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const BISKUT={
+ tart:()=>`<g ${O}><path d="${[...Array(24)].map((_,i)=>{const r=i%2?15:19,a=i/12*Math.PI;return(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}).join('')}Z" fill="#ffdf8c"/><circle r="9" fill="#e8921c"/></g><path d="M-6-3L6 3M-6 4L6-4" stroke="#ffdf8c" stroke-width="3" stroke-linecap="round"/>`,
+ gulung:()=>`<g ${O}><rect x="-20" y="-11" width="40" height="22" rx="11" fill="#ffd56b"/><ellipse cx="-15" rx="5" ry="8" fill="#d97f14"/><path d="M-3-8V8M5-8V8M13-6V6" stroke-width="2" stroke="#d99a2b"/></g>`,
+ semperit:()=>`<g ${O}>${[...Array(6)].map((_,i)=>`<circle cx="${(10*Math.cos(i*1.047)).toFixed(1)}" cy="${(10*Math.sin(i*1.047)).toFixed(1)}" r="8.5" fill="#fff0c2"/>`).join('')}</g><circle r="9" fill="#fff0c2"/><circle r="5" fill="#c9152f" ${O} stroke-width="2.5"/>`,
+ london:()=>`<g ${O}><path d="M-19 4L-14 16H14L19 4Z" fill="#f5b335"/><path d="M-18 5C-18-20 18-20 18 5Z" fill="#6b3318"/></g><path d="M-7-6l5 3M2-10l5 3M4-2l5 2M-10 1l4 1" stroke="#ffe3b0" stroke-width="3.4" stroke-linecap="round"/>`,
+ makmur:()=>`<g ${O}><ellipse rx="19" ry="14" fill="#fffdf8"/><path d="M-12 0H12M-6-6L-2 0L-6 6M4-6L8 0L4 6" fill="none" stroke="#d9bfae" stroke-width="2.4"/></g>`,
+ chip:()=>`<g ${O}><circle r="12" fill="#c98544"/></g><g fill="#4a200f"><circle cx="-4" cy="-4" r="2.7"/><circle cx="5" cy="-1" r="2.7"/><circle cx="-1" cy="5" r="2.7"/></g>`,
+ mazola:()=>`<g ${O}><circle r="16" fill="#f3cf94"/><path d="M-8-3L-2 0L-6 7M5-8L3-2L9 3" fill="none" stroke="#b98343" stroke-width="2.4"/></g><circle cy="-1" r="3.4" fill="#a3602b"/>`,
+ popia:()=>`<g ${O}><rect x="-19" y="-7" width="38" height="14" rx="4" fill="#d8812f"/><path d="M-8-7L-2 7M4-7L10 7" stroke="#a4551a" stroke-width="2.4"/></g>`};
+let uid=0;
+function balang(j,o={}){const id='b'+uid++,s=o.kecil?1:0,st=j==='chip'?[25,22]:[37,30];let k='',n=j.length*97+13;const r=()=>(n=(n*16807)%2147483647)/2147483647;r();r();
+ for(let y=0,ry=214;ry>66;ry-=st[1],y++)for(let x=(y%2?st[0]/2:0)+10;x<172;x+=st[0])k+=`<g transform="translate(${(x+r()*6-3).toFixed(1)} ${(ry+r()*5-2.5).toFixed(1)}) rotate(${(r()*90-45).toFixed(0)})">${BISKUT[j]()}</g>`;
+ return `<svg viewBox="0 0 180 236" role="img" aria-label="Balang ${esc(o.nama||j)}"><defs><clipPath id="${id}"><path d="M14 74Q14 56 32 56H148Q166 56 166 74V212Q166 230 148 230H32Q14 230 14 212Z"/></clipPath></defs><g clip-path="url(#${id})"><rect width="180" height="236" fill="#fffaf5"/>${k}<rect x="26" y="66" width="11" height="140" rx="5.5" fill="#fff" opacity=".65"/></g><path d="M14 74Q14 56 32 56H148Q166 56 166 74V212Q166 230 148 230H32Q14 230 14 212Z" fill="none" stroke="#3a0d1a" stroke-width="5"/><rect x="18" y="14" width="144" height="46" rx="12" fill="#c9152f" stroke="#3a0d1a" stroke-width="5"/><path d="M40 22V52M62 22V52M84 22V52M106 22V52M128 22V52M148 22V52" stroke="#8f0c20" stroke-width="4" stroke-linecap="round"/></svg>`}
+const mini=()=>`<svg viewBox="0 0 30 42"><rect x="3" y="10" width="24" height="29" rx="6" fill="#fff3dc" stroke="#3a0d1a" stroke-width="2.5"/><g fill="#f5b335"><circle cx="10" cy="32" r="4"/><circle cx="19" cy="32" r="4"/><circle cx="14.5" cy="25" r="4"/><circle cx="22" cy="24" r="3"/></g><rect x="5" y="3" width="20" height="9" rx="3" fill="#ff5570" stroke="#3a0d1a" stroke-width="2.5"/></svg>`;
+// ---------- keadaan ----------
+const KUNCI='tempahan-'+KEDAI.nama;let S={q:{},h:KEDAI.hantar[0].id,n:'',a:'',c:'',tel:'',t:[]};
+try{const o=JSON.parse(localStorage.getItem(KUNCI)||'null');if(o&&o.q)S={...S,...o};if(!Array.isArray(S.t))S.t=[]}catch(e){}
+for(const id in S.q){const p=KEDAI.produk.find(p=>p.id===id);if(!p||p.habis||!(S.q[id]>0))delete S.q[id]}
+if(!KEDAI.hantar.some(h=>h.id===S.h))S.h=KEDAI.hantar[0].id;
+const simpan=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch(e){}};
+const akhir=new Date(KEDAI.tutup+'T23:59:59+08:00'),dahTutup=()=>Date.now()>akhir;
+const tarikh=akhir.toLocaleDateString('ms-MY',{day:'numeric',month:'long',timeZone:'Asia/Kuala_Lumpur'});
+function kira(){const it=KEDAI.produk.filter(p=>S.q[p.id]).map(p=>({p,n:S.q[p.id],j:S.q[p.id]*p.harga})),n=it.reduce((a,b)=>a+b.n,0),sub=it.reduce((a,b)=>a+b.j,0),d=KEDAI.diskaun,dis=d?Math.floor(n/d.setiap)*d.tolak:0,h=KEDAI.hantar.find(h=>h.id===S.h);return{it,n,sub,dis,h,jum:sub-dis+h.harga,barang:sub-dis}}
+// ---------- papar ----------
+let tapis='semua';
+$('nota').hidden=$('tawar').hidden=!KEDAI.contoh;$('nama').textContent=KEDAI.nama;$('tempat').textContent=KEDAI.tempat;$('tajuk').textContent=KEDAI.tajuk;$('ayat').textContent=KEDAI.ayat;
+$('rak').innerHTML=KEDAI.produk.filter(p=>!p.habis).slice(0,4).map(p=>balang(p.jenis,{nama:p.nama})).join('');
+$('fakta').innerHTML=(dahTutup()?`<li><b>Tempahan sudah ditutup</b></li>`:`<li>Tempah sebelum <b>${esc(tarikh)}</b></li>`)+`<li>Siap <b>${esc(KEDAI.siap)}</b></li>`+(KEDAI.diskaun?`<li>Setiap ${KEDAI.diskaun.setiap} balang, <b>diskaun ${rm(KEDAI.diskaun.tolak)}</b></li>`:'');
+const ADA=!!KEDAI.api,OLOK=!ADA&&KEDAI.contoh,SISTEM=ADA||OLOK;
+$('cara').innerHTML=(SISTEM?['Anda akan terima nombor tempahan dan butiran akaun untuk bayaran.','Selepas bayar, muat naik resit di laman ini.','Kami semak bayaran dan sahkan tempahan. Statusnya boleh dilihat di sini.',`Biskut siap pada ${KEDAI.siap}, sedia untuk diambil atau dipos.`]:['Kami semak stok dan balas melalui WhatsApp.','Kami beri nombor akaun untuk bayaran.',`Biskut siap pada ${KEDAI.siap}, sedia untuk diambil atau dipos.`]).map(t=>`<li>${esc(t)}</li>`).join('');
+$('hantarb').textContent=SISTEM?'Hantar tempahan':'Hantar melalui WhatsApp';
+$('privasi').textContent=OLOK?'Ini laman contoh. Maklumat anda kekal dalam peranti ini dan tidak dihantar kepada sesiapa.':ADA?`Nama, telefon, alamat dan resit dihantar kepada ${KEDAI.nama} untuk urusan tempahan ini sahaja.`:'Belum ada bayaran pada peringkat ini. Maklumat anda hanya dihantar dalam mesej WhatsApp.';
+$('tapis').innerHTML=KEDAI.kumpulan.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===tapis}">${esc(t)}</button>`).join('');
+const stepper=(p,n)=>`<div class="kira" role="group" aria-label="Jumlah ${esc(p.nama)}"><button type="button" data-q="-1" data-id="${p.id}" aria-label="Kurang satu ${esc(p.nama)}">−</button><span class="num">${n}</span><button type="button" data-q="1" data-id="${p.id}" aria-label="Tambah satu ${esc(p.nama)}">+</button></div>`;
+const beli=p=>`<span class="harga num">${rm(p.harga)}</span>`+(p.habis||dahTutup()?'':S.q[p.id]?stepper(p,S.q[p.id]):`<button type="button" class="tambah" data-q="1" data-id="${p.id}" aria-label="Tambah ${esc(p.nama)}">Tambah</button>`);
+function lukisGrid(){$('alah').hidden=tapis!=='tanpakacang';$('alah').textContent=KEDAI.notaAlergi||'';$('grid').innerHTML=KEDAI.produk.filter(p=>tapis==='semua'||(tapis==='tanpakacang'?!p.kacang:p.kump===tapis)).map(p=>`<article class="kad ${p.habis?'habis':''} ${S.q[p.id]?'ada':''}" id="k-${p.id}"><div class="pic">${p.gambar?`<img src="${esc(p.gambar)}" alt="${esc(p.nama)}" loading="lazy">`:balang(p.jenis,{nama:p.nama})}${p.habis?'<span class="cap">Habis</span>':''}</div><h3>${esc(p.nama)}</h3><p class="isi">${esc(p.isi)}. ${esc(p.info)}.</p><details><summary>Bahan alahan</summary>${esc(p.alergi)}</details><div class="beli">${beli(p)}</div></article>`).join('')}
+let talam=0;
+function segar(){const K=kira();for(const p of KEDAI.produk){const e=$('k-'+p.id);if(e){e.classList.toggle('ada',!!S.q[p.id]);e.querySelector('.beli').innerHTML=beli(p)}}
+ const b=$('buka');b.hidden=!K.n||dahTutup();$('bt').textContent=K.n+' balang';$('bj').textContent=rm(K.barang);const m=Math.min(K.n,4);while(talam<m){$('talam').insertAdjacentHTML('beforeend',mini());talam++}while(talam>m){$('talam').lastElementChild.remove();talam--}
+ $('senarai').innerHTML=K.it.map(({p,n,j})=>`<div class="baris"><div><b>${esc(p.nama)}</b><small>${rm(p.harga)} sebalang</small></div>${stepper(p,n)}<span class="num">${rm(j)}</span></div>`).join('');
+ $('hantar').innerHTML=KEDAI.hantar.map(h=>`<label class="opt"><input type="radio" name="h" value="${h.id}" ${h.id===S.h?'checked':''}><span>${esc(h.nama)}<small>${esc(h.info)}</small></span><b class="num">${h.harga?rm(h.harga):'Percuma'}</b></label>`).join('');
+ $('fa-w').hidden=!K.h.alamat;
+ const d=KEDAI.diskaun,lagi=d?d.setiap-K.n%d.setiap:0;
+ $('jum').innerHTML=`<div><span>${K.n} balang</span><span class="num">${rm(K.sub)}</span></div>`+(K.dis?`<div class="jimat"><span>Diskaun</span><span class="num">−${rm(K.dis)}</span></div>`:'')+(K.h.harga?`<div><span>${esc(K.h.nama)}</span><span class="num">${rm(K.h.harga)}</span></div>`:'')+(d&&K.n&&lagi<=2?`<div class="jimat"><span>Tambah ${lagi} balang lagi untuk diskaun ${rm(d.tolak)}</span></div>`:'')+`<div class="besar"><span>Jumlah</span><span class="num">${rm(K.jum)}</span></div>`;
+ if(!K.n&&$('dlg').open)$('dlg').close();simpan()}
+function mesej(){const K=kira();return[`Salam ${KEDAI.nama}, saya ingin menempah biskut raya:`,'',...K.it.map(({p,n,j})=>`• ${n} × ${p.nama} (${p.isi}) = ${rm(j)}`),'',...(K.dis?[`Diskaun: -${rm(K.dis)}`]:[]),`${K.h.nama}: ${K.h.harga?rm(K.h.harga):'percuma'}`,`*Jumlah: ${rm(K.jum)}*`,'',`Nama: ${S.n.trim()}`,`Telefon: ${S.tel.trim()}`,...(K.h.alamat?[`Alamat: ${S.a.trim()}`]:[]),...(S.c.trim()?[`Nota: ${S.c.trim()}`]:[])].join('\n')}
+function sah(){const K=kira(),x=[['fn','en',!S.n.trim()],['ft','et',!/^(\+?60|0)1\d{8,9}$/.test(S.tel.replace(/[^\d+]/g,''))],['fa','ea',!!K.h.alamat&&!/\d{5}/.test(S.a)]];let f=null;for(const[i,e,b]of x){$(e).hidden=!b;$(i).setAttribute('aria-invalid',b);if(b){$(i).setAttribute('aria-describedby',e);f=f||$(i)}}if(f)f.focus();return!f&&K.n>0&&!dahTutup()}
+// ---------- tindakan ----------
+document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){const id=q.dataset.id,d=+q.dataset.q,dl=!!q.closest('dialog');S.q[id]=Math.min(50,Math.max(0,(S.q[id]||0)+d));if(!S.q[id])delete S.q[id];segar();const box=dl?$('senarai'):$('k-'+id);const t=box&&(box.querySelector(`[data-id="${id}"][data-q="${d}"]`)||box.querySelector(`[data-id="${id}"]`));if(t)t.focus({preventScroll:true});return}
+ const k=e.target.closest('[data-k]');if(k){tapis=k.dataset.k;for(const b of $('tapis').children)b.setAttribute('aria-pressed',b===k);lukisGrid()}});
+$('buka').onclick=()=>{segar();$('dlg').showModal()};$('tutup').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('hantar').addEventListener('change',e=>{S.h=e.target.value;segar();$('hantar').querySelector(':checked').focus()});
+for(const[i,k]of[['fn','n'],['ft','tel'],['fa','a'],['fc','c']]){$(i).value=S[k];$(i).oninput=()=>{S[k]=$(i).value;simpan();const e=$(i).getAttribute('aria-describedby');if(e){$(e).hidden=true;$(i).setAttribute('aria-invalid','false');$(i).removeAttribute('aria-describedby')}}}
+const keWA=()=>{const u=`https://wa.me/${KEDAI.whatsapp}?text=${encodeURIComponent(mesej())}`,w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u};
+const salah=m=>{const e=new Error(m);e.biasa=true;return e},tunggu=ms=>new Promise(r=>setTimeout(r,ms));
+async function minta(data){const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);let j;
+ try{const r=await fetch(data.a==='tempah'||data.a==='resit'?KEDAI.api:KEDAI.api+'?'+new URLSearchParams(data),data.a==='tempah'||data.a==='resit'?{method:'POST',body:JSON.stringify(data),signal:c.signal}:{signal:c.signal});j=await r.json()}
+ catch(e){throw salah('Sambungan gagal. Sila semak internet dan cuba lagi.')}finally{clearTimeout(t)}
+ if(!j.ok)throw salah(j.ralat||'Sila cuba sebentar lagi.');return j}
+const rawak=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function papar(e,m){e.textContent=m;e.hidden=!m}
+let sibuk=false;
+$('borang').onsubmit=async e=>{e.preventDefault();if(sibuk||!sah())return;if(!SISTEM)return keWA();
+ const Q=kira(),d={a:'tempah',item:Q.it.map(({p,n})=>({id:p.id,n})),hantar:S.h,nama:S.n,telefon:S.tel,alamat:Q.h.alamat?S.a:'',nota:S.c,jumlah:Q.jum},tanda=JSON.stringify(d);
+ if(S.tanda!==tanda){S.tanda=tanda;S.kunci=rawak()}d.kunci=S.kunci;simpan();
+ sibuk=true;$('hantarb').disabled=true;$('hantarb').textContent='Menghantar...';papar($('eh'),'');$('guna-wa').hidden=true;
+ try{let o;if(ADA)o=await minta(d);else{await tunggu(500);o={no:KEDAI.awalan+String(S.t.length+1).padStart(4,'0'),kod:rawak(),jumlah:Q.jum,nama:S.n.trim(),telefon:S.tel.trim(),isi:Q.it.map(({p,n})=>n+' x '+p.nama).join('\n'),cara:Q.h.nama,alamat:d.alamat.trim()}}
+  delete o.ok;S.t.push({...o,bayaran:'Belum bayar',biskut:'Belum siap'});S.q={};S.c='';$('fc').value='';S.kunci=S.tanda='';lukisGrid();segar();jalur();bukaBayar(o.no)}
+ catch(x){papar($('eh'),x.biasa?x.message:'Tidak berjaya dihantar. Sila cuba lagi.');$('guna-wa').hidden=!KEDAI.whatsapp;if(ADA)muatProduk()}
+ finally{sibuk=false;$('hantarb').disabled=false;$('hantarb').textContent='Hantar tempahan'}};
+$('guna-wa').onclick=()=>{if(sah())keWA()};
+// ---------- bayar dan resit ----------
+const KATA={'Belum bayar':['Menunggu bayaran','Bayar jumlah penuh, kemudian muat naik resit.'],'Semak resit':['Resit diterima','Kami sedang menyemak bayaran anda.'],'Sudah bayar':['Bayaran disahkan','Terima kasih! Bayaran anda telah diterima.'],'Resit tidak sah':['Resit tidak dapat disahkan','Sila muat naik resit yang betul atau hubungi kami.'],'Batal':['Tempahan dibatalkan','Sila hubungi kami jika ini satu kesilapan.']};
+let kini='',fail=null;
+const cariT=n=>S.t.find(t=>t.no===n);
+function jalur(){$('jalur').innerHTML=S.t.slice(-4).map(t=>`<button type="button" data-t="${esc(t.no)}"><span><b>Tempahan ${esc(t.no)}</b><small>${esc((KATA[t.bayaran]||[t.bayaran])[0])}</small></span><i>Lihat</i></button>`).join('')}
+function lukisBayar(){const t=cariT(kini);if(!t)return;const k=KATA[t.bayaran]||[t.bayaran,''],B=KEDAI.bayar,boleh=t.bayaran!=='Sudah bayar'&&t.bayaran!=='Batal';
+ $('bt2').textContent='Tempahan '+t.no;
+ $('bisi').innerHTML=`<div class="st ${t.bayaran==='Sudah bayar'?'ok':t.bayaran==='Resit tidak sah'||t.bayaran==='Batal'?'no':''}" role="status"><b>${esc(k[0])}</b>${esc(k[1])}${t.bayaran==='Sudah bayar'?`<br>Biskut: ${esc(t.biskut)}`:''}</div><p class="amaun num">${rm(t.jumlah)}</p>`+(boleh?`<div class="akaun"><p>${esc(B.bank)}</p><p class="no num">${esc(B.akaun)}</p><p>${esc(B.nama)}</p>${B.qr?`<img src="${esc(B.qr)}" alt="Kod QR DuitNow ${esc(B.nama)}">`:''}<button type="button" class="kecilbtn" id="salinak">Salin nombor akaun</button></div><p class="kecil">${OLOK?'Ini laman contoh. Jangan buat bayaran.':`Tulis <b>${esc(t.no)}</b> pada rujukan bayaran.`}</p>
+ <p class="langkah">Sudah bayar?</p><label class="fail"><input type="file" id="failresit" accept="image/*,application/pdf"><span id="namafail">${t.bayaran==='Semak resit'?'Tukar resit':'Pilih resit'}<small>Gambar atau PDF</small></span></label><p class="err2" id="er" role="alert" hidden></p><button type="button" class="wa" id="hantarresit" style="margin-top:12px" disabled>Hantar resit</button>`:'')+`<button type="button" class="salin" id="semak">Semak status</button>${OLOK?'<button type="button" class="salin" id="kedai" style="margin-top:0">Lihat paparan pemilik kedai</button>':''}`;fail=null}
+async function segarStatus(n){const t=cariT(n);if(!t||!ADA)return;const j=await minta({a:'status',no:t.no,kod:t.kod});t.bayaran=j.bayaran;t.biskut=j.biskut;t.jumlah=j.jumlah;simpan();jalur()}
+function bukaBayar(n){kini=n;lukisBayar();if(!$('dbayar').open)$('dbayar').showModal();$('dbayar').scrollTop=0;if(ADA){const lama=JSON.stringify(cariT(n));segarStatus(n).then(()=>{if(kini===n&&!fail&&!sibuk&&JSON.stringify(cariT(n))!==lama)lukisBayar()}).catch(()=>{})}}
+// Gambar telefon dikecilkan dulu supaya cepat naik. PDF dihantar terus.
+async function sedia(f){if(f.type==='application/pdf'){if(f.size>5*1024*1024)throw salah('Fail PDF terlalu besar. Had ialah 5 MB.');return f}
+ const u=URL.createObjectURL(f);try{const g=new Image();g.src=u;try{await g.decode()}catch(e){throw salah('Fail ini tidak dapat dibaca. Sila guna gambar JPG, PNG atau PDF.')}
+ const k=Math.min(1,1800/Math.max(g.naturalWidth,g.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(g.naturalWidth*k));c.height=Math.max(1,Math.round(g.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(g,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!b)throw salah('Fail ini tidak dapat dibaca.');return b}finally{URL.revokeObjectURL(u)}}
+const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=()=>j(salah('Fail ini tidak dapat dibaca.'));f.readAsDataURL(b)});
+$('bisi').addEventListener('change',e=>{if(e.target.id!=='failresit')return;fail=e.target.files[0]||null;papar($('er'),'');$('hantarresit').disabled=!fail;if(fail)$('namafail').textContent=fail.name});
+$('bisi').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const n=kini;
+ if(b.id==='salinak'){let ok=true;try{await navigator.clipboard.writeText(KEDAI.bayar.akaun.replace(/\s/g,''))}catch(x){ok=false}b.textContent=ok?'Sudah disalin':'Tekan lama pada nombor untuk salin';return}
+ if(b.id==='kedai'){lukisKedai();$('dkedai').showModal();return}
+ if(b.id==='semak'){b.disabled=true;b.textContent='Menyemak...';let m='Semak status';try{await segarStatus(n)}catch(x){m='Gagal disemak. Cuba lagi'}if(kini!==n)return;if(m==='Semak status'&&!fail){lukisBayar();$('semak').textContent='Status sudah dikemas kini'}else{b.disabled=false;b.textContent=m}return}
+ if(b.id==='hantarresit'&&fail&&!sibuk){sibuk=true;b.disabled=true;b.textContent='Menghantar...';papar($('er'),'');const f=fail,t=cariT(n);
+  try{const s=await sedia(f);if(ADA)await minta({a:'resit',no:t.no,kod:t.kod,jenis:s.type,data:await b64(s)});else{await tunggu(500);t.resit=f.name}t.bayaran='Semak resit';simpan();jalur();if(kini===n){lukisBayar();$('dbayar').scrollTop=0}}
+  catch(x){if(kini===n){papar($('er'),x.biasa?x.message:'Tidak berjaya dihantar. Sila cuba lagi.');b.disabled=false;b.textContent='Hantar resit'}}finally{sibuk=false}}});
+// ---------- contoh je: jadual macam dalam Google Sheet ----------
+function lukisKedai(){const pilih=(t,k,a)=>`<select data-s="${esc(t.no)}" data-f="${k}" aria-label="${k==='bayaran'?'Bayaran':'Biskut'} ${esc(t.no)}">${a.map(o=>`<option ${o===t[k]?'selected':''}>${o}</option>`).join('')}</select>`;
+ $('jadual').innerHTML=`<table><thead><tr>${['No','Nama','Telefon','Tempahan','Jumlah (RM)','Bayaran','Resit','Biskut','Penghantaran'].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${S.t.map(t=>`<tr><td>${esc(t.no)}</td><td>${esc(t.nama)}</td><td>${esc(t.telefon)}</td><td>${esc(t.isi)}</td><td class="num">${t.jumlah}</td><td>${pilih(t,'bayaran',Object.keys(KATA))}</td><td>${esc(t.resit||'')}</td><td>${pilih(t,'biskut',['Belum siap','Siap','Sudah dihantar'])}</td><td>${esc(t.cara)}</td></tr>`).join('')}</tbody></table>`}
+$('jadual').addEventListener('change',e=>{const t=cariT(e.target.dataset.s);if(!t)return;t[e.target.dataset.f]=e.target.value;simpan();jalur();lukisBayar()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t)return bukaBayar(t.dataset.t);if(e.target.closest('[data-tutup]')||e.target.id==='dbayar'||e.target.id==='dkedai')e.target.closest('dialog').close()});
+async function muatProduk(){try{const j=await minta({a:'produk'});for(const q of j.produk){const p=KEDAI.produk.find(p=>p.id===q.id);if(p){p.harga=q.harga;p.nama=q.nama;p.habis=q.habis;if(p.habis)delete S.q[p.id]}}lukisGrid();segar()}catch(e){}}
+if(ADA){muatProduk();S.t.slice(-4).forEach(t=>segarStatus(t.no).catch(()=>{}))}
+jalur();lukisGrid();segar();
+</script>
+</body>
+</html>
