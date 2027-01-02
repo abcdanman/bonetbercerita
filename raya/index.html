@@ -23,7 +23,7 @@ button{cursor:pointer;touch-action:manipulation}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:18px}
-.nota{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+.nota{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:7px 16px}.nota a{color:var(--kuning);font-weight:800;display:inline-block;padding:5px 2px}
 /* muka depan */
 .muka{background:var(--biru);border-bottom:var(--garis);position:relative;overflow:hidden}
 .muka::before{content:"";position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M0 14h28v28H0zM28-14h28v28H28zM28 42h28v28H28z' fill='%23fff'/%3E%3C/svg%3E") 0 0/56px 56px;transform:rotate(45deg) scale(2)}
@@ -89,7 +89,7 @@ main{padding-block:26px 0}
 .tawar p{margin:14px 0 22px;max-width:44ch;font-size:17.5px;font-weight:600}
 .tawar img{width:118%;max-width:none;margin:0 0 -4% -7%}
 a.wa{display:flex;align-items:center;justify-content:center;text-decoration:none;max-width:340px}
-.tawar .wa{background:var(--kuning);color:var(--ink)}
+.tawar .wa{margin:0 8px 10px 0;background:var(--kuning);color:var(--ink)}
 footer{padding-block:26px 8px;font-size:14.5px;color:var(--mute);display:flex;justify-content:space-between;gap:12px}
 footer b{font:400 17px/1.3 var(--tajuk);color:var(--ink)}
 /* bakul */
@@ -190,7 +190,7 @@ legend,.lab{font-weight:800;padding:0;margin-bottom:8px;display:block}
 </style>
 </head>
 <body>
-<div class="nota" id="nota" hidden>Kedai contoh. Nama dan harga adalah rekaan.</div>
+<div class="nota" id="nota" hidden>Kedai contoh, harga rekaan. <a href="#tawar">Nak laman ini untuk kedai anda?</a></div>
 <div class="muka"><div class="wrap">
  <header class="top"><b id="nama"></b><span id="tempat"></span></header>
  <section class="hero"><div><h1 id="tajuk"></h1><p id="ayat"></p><ul class="fakta" id="fakta"></ul><div class="jalur" id="jalur"></div></div><div class="rak" id="rak" aria-hidden="true"></div></section>
@@ -201,7 +201,7 @@ legend,.lab{font-weight:800;padding:0;margin-bottom:8px;display:block}
  <div class="grid" id="grid"></div>
 </div>
  <section class="cara"><div class="wrap"><h2>Apa jadi lepas hantar tempahan?</h2><ol id="cara"></ol></div></section>
- <section class="tawar" id="tawar" hidden><div class="wrap"><div><h2>Mahu laman seperti ini untuk kedai anda?</h2><p>Kami siapkan laman dengan biskut, harga dan gambar anda sendiri, dan jaganya sampai raya. RM149 untuk tiga kedai pertama, kemudian RM249.</p><a class="wa" href="https://ig.me/m/bonetbercerita" target="_blank" rel="noopener">Mesej kami di Instagram</a></div><img src="img/tumpah.webp" alt="" width="1200" height="864" loading="lazy"></div></section>
+ <section class="tawar" id="tawar" hidden><div class="wrap"><div><h2>Mahu laman seperti ini untuk kedai anda?</h2><p>Kami siapkan laman dengan biskut, harga dan gambar anda sendiri, dan jaganya sampai raya. RM149 untuk tiga kedai pertama, kemudian RM249.</p><a class="wa" href="https://ig.me/m/bonetbercerita" target="_blank" rel="noopener">Mesej kami di Instagram</a> <a class="wa" href="https://m.me/bonetbercerita" target="_blank" rel="noopener">Mesej di Facebook</a></div><img src="img/tumpah.webp" alt="" width="1200" height="864" loading="lazy"></div></section>
  <footer class="wrap"><b id="kaki"></b><span id="kaki2"></span></footer>
 </main>
 <div class="bar"><button id="buka" hidden><span class="talam" id="talam" aria-hidden="true"></span><span class="t" aria-live="polite"><small id="bt"></small><b class="num" id="bj"></b></span><i>Tempah</i></button></div>
@@ -269,7 +269,7 @@ const keWA=()=>{const u=`https://wa.me/${KEDAI.whatsapp}?text=${encodeURICompone
 const salah=m=>{const e=new Error(m);e.biasa=true;return e},tunggu=ms=>new Promise(r=>setTimeout(r,ms));
 async function minta(data){const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);let j;
  try{const r=await fetch(data.a==='tempah'||data.a==='resit'?KEDAI.api:KEDAI.api+'?'+new URLSearchParams(data),data.a==='tempah'||data.a==='resit'?{method:'POST',body:JSON.stringify(data),signal:c.signal}:{signal:c.signal});j=await r.json()}
- catch(e){throw salah('Sambungan gagal. Sila semak internet dan cuba lagi.')}finally{clearTimeout(t)}
+ catch(e){throw Object.assign(salah('Sambungan gagal. Sila semak internet dan cuba lagi.'),{putus:true})}finally{clearTimeout(t)}
  if(!j.ok)throw salah(j.ralat||'Sila cuba sebentar lagi.');return j}
 const rawak=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
 function papar(e,m){e.textContent=m;e.hidden=!m}
@@ -280,7 +280,9 @@ $('borang').onsubmit=async e=>{e.preventDefault();if(sibuk||!sah())return;if(!SI
  sibuk=true;$('hantarb').disabled=true;$('hantarb').textContent='Menghantar...';papar($('eh'),'');$('guna-wa').hidden=true;
  try{let o;if(ADA)o=await minta(d);else{await tunggu(500);o={no:KEDAI.awalan+String(S.t.length+1).padStart(4,'0'),kod:rawak(),jumlah:Q.jum,nama:S.n.trim(),telefon:S.tel.trim(),isi:Q.it.map(({p,n})=>n+' x '+p.nama).join('\n'),cara:Q.h.nama,alamat:d.alamat.trim()}}
   delete o.ok;S.t.push({...o,bayaran:'Belum bayar',biskut:'Belum siap'});S.q={};S.c='';$('fc').value='';S.kunci=S.tanda='';lukisGrid();segar();jalur();bukaBayar(o.no)}
- catch(x){papar($('eh'),x.biasa?x.message:'Tidak berjaya dihantar. Sila cuba lagi.');$('guna-wa').hidden=!KEDAI.whatsapp;if(ADA)muatProduk()}
+ catch(x){papar($('eh'),x.biasa?x.message:'Tidak berjaya dihantar. Sila cuba lagi.');$('guna-wa').hidden=!KEDAI.whatsapp;
+  // jawapan hilang: tempahan mungkin sudah diterima. Jangan ubah troli, supaya hantar semula guna kunci yang sama
+  if(ADA&&!x.putus)muatProduk()}
  finally{sibuk=false;$('hantarb').disabled=false;$('hantarb').textContent='Hantar tempahan'}};
 $('guna-wa').onclick=()=>{if(sah())keWA()};
 // ---------- bayar dan resit ----------
